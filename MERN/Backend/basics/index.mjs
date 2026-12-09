@@ -1,19 +1,47 @@
 // const express = require('express');
-import { dir } from 'console';
+import { Console } from 'console';    
 import express from 'express';
 import path from 'path';
+import fs from 'fs';
+
 const app = express()
 const port = 3000
 
+app.use(express.json());
+
 const dirname = path.resolve();
+const dataPath = './data.json';
+const data = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
+const students = data.students;
+
+app.get('/students', (req, res) => {
+  try {
+    console.log('Students data:', students);
+
+    res.status(200).json({
+      message: 'Students data retrieved successfully',
+      students: students
+    });
+  } catch (error) {
+    console.error('Error retrieving students data:', error);
+    res.status(500).json({
+      message: 'INTERNAL SERVER ERROR',
+      error: error.message
+    });
+  }
+  // res.json(students);
+});
+
+
+
 
 app.get('/', (req, res) => {
   res.send('Hello World!')
 })
 
-app.get('/contact', (req, res) => {
-  res.send('Hello from Contact API!')
-})
+// app.get('/contact', (req, res) => {
+//   res.send('Hello from Contact API!')
+// })
 
 app.get('/about', (req, res) => {
   res.send('Hello from About API!')
@@ -50,9 +78,23 @@ app.get('/posts/:id', (req, res) => {
   res.json(postObj);
 })
 
+// QUERY PARAMETERS (They are called optional parameters)
+app.get('/categories', (req, res) => {
+  if(req.query.name){
+    res.send(`Category name is ${req.query.name}`)
+  } else {
+    res.send('All categories')
+  }
+})
 
+//REQUEST BODY PARAMETERS
+app.get('/contact', (req, res) => {
+  const name = req.body.name;
+  const email = req.body.email;
+  const message = req.body.message;
 
-
+  res.json(`Name: ${name}, Email: ${email}, Message: ${message}`)
+})
 
 
 app.listen(port, () => {

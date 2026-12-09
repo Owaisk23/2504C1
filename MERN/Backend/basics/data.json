@@ -1,4 +1,5 @@
-[
+{
+  "students": [
   {
     "stdName": "Eileen Swaniawski",
     "stdImages": "https://avatars.githubusercontent.com/u/21829066",
@@ -644,3 +645,4 @@
     "id": "92"
   }
 ]
+}
