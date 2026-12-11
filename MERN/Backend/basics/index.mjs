@@ -14,6 +14,8 @@ const dataPath = './data.json';
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
 const students = data.students;
 
+
+//Fetch all students
 app.get('/students', (req, res) => {
   try {
     console.log('Students data:', students);
@@ -32,8 +34,90 @@ app.get('/students', (req, res) => {
   // res.json(students);
 });
 
+// By ID
+app.get('/students/:id', (req, res) => {
+  try {
+    const studentId = req.params.id;
+    const student = students.find(s => s.id === studentId);
 
+    if (!student) {
+      return res.status(404).json({
+        message: 'Student not found'
+      });
+    }
 
+    res.status(200).json({
+      message: 'Student data retrieved successfully',
+      student: student
+    });
+  } catch (error) {
+    console.error('Error retrieving students data:', error);
+    res.status(500).json({
+      message: 'INTERNAL SERVER ERROR',
+      error: error.message
+    });
+  }
+  // res.json(students);
+});
+
+//Add Students
+app.post('/students', (req, res) => {
+  try {
+    const { stdName, stdImages, stdAge, stdCountry } = req.body;
+
+    const newStudent = {
+      id: (students.length + 1).toString(),
+      stdName,
+      stdImages,
+      stdAge,
+      stdCountry
+    };
+   
+    students.push(newStudent);
+
+    fs.writeFileSync(dataPath, JSON.stringify({ students }, null, 2));
+
+    res.status(201).json({
+      message: 'Student added successfully',
+      student: newStudent
+    });
+
+  } catch (error) {
+    console.error('Error adding student:', error);
+    res.status(500).json({
+      message: 'INTERNAL SERVER ERROR',
+      error: error.message
+    });
+  }
+});
+
+//Delete Students By ID
+app.delete('/students/:id', (req, res) => {
+  try {
+    const studentId = req.params.id;
+    const studentIndex = students.findIndex(s => s.id === studentId);
+
+    if(studentIndex === -1) {
+      return res.status(404).json({
+        message: 'Student not found'
+      });
+    }
+
+    students.splice(studentIndex, 1);
+
+    fs.writeFileSync(dataPath, JSON.stringify({ students }, null, 2));
+
+    res.status(200).json({
+      message: 'Student deleted successfully'
+    });
+  } catch (error) {
+    console.error('Error deleting student:', error);
+    res.status(500).json({
+      message: 'INTERNAL SERVER ERROR',
+      error: error.message
+    });
+  }
+});
 
 app.get('/', (req, res) => {
   res.send('Hello World!')
