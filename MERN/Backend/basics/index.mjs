@@ -3,6 +3,8 @@ import { Console } from 'console';
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
+import studentRouter from './routes/student.Routes.mjs';
+
 
 const app = express()
 const port = 3000
@@ -14,51 +16,53 @@ const dataPath = './data.json';
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
 const students = data.students;
 
+app.use('/api', studentRouter);
 
-//Fetch all students
-app.get('/students', (req, res) => {
-  try {
-    console.log('Students data:', students);
 
-    res.status(200).json({
-      message: 'Students data retrieved successfully',
-      students: students
-    });
-  } catch (error) {
-    console.error('Error retrieving students data:', error);
-    res.status(500).json({
-      message: 'INTERNAL SERVER ERROR',
-      error: error.message
-    });
-  }
-  // res.json(students);
-});
+// //Fetch all students
+// app.get('/students', (req, res) => {
+//   try {
+//     console.log('Students data:', students);
 
-// By ID
-app.get('/students/:id', (req, res) => {
-  try {
-    const studentId = req.params.id;
-    const student = students.find(s => s.id === studentId);
+//     res.status(200).json({
+//       message: 'Students data retrieved successfully',
+//       students: students
+//     });
+//   } catch (error) {
+//     console.error('Error retrieving students data:', error);
+//     res.status(500).json({
+//       message: 'INTERNAL SERVER ERROR',
+//       error: error.message
+//     });
+//   }
+//   // res.json(students);
+// });
 
-    if (!student) {
-      return res.status(404).json({
-        message: 'Student not found'
-      });
-    }
+// // By ID
+// app.get('/students/:id', (req, res) => {
+//   try {
+//     const studentId = req.params.id;
+//     const student = students.find(s => s.id === studentId);
 
-    res.status(200).json({
-      message: 'Student data retrieved successfully',
-      student: student
-    });
-  } catch (error) {
-    console.error('Error retrieving students data:', error);
-    res.status(500).json({
-      message: 'INTERNAL SERVER ERROR',
-      error: error.message
-    });
-  }
-  // res.json(students);
-});
+//     if (!student) {
+//       return res.status(404).json({
+//         message: 'Student not found'
+//       });
+//     }
+
+//     res.status(200).json({
+//       message: 'Student data retrieved successfully',
+//       student: student
+//     });
+//   } catch (error) {
+//     console.error('Error retrieving students data:', error);
+//     res.status(500).json({
+//       message: 'INTERNAL SERVER ERROR',
+//       error: error.message
+//     });
+//   }
+//   // res.json(students);
+// });
 
 //Add Students
 app.post('/students', (req, res) => {
