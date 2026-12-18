@@ -2,16 +2,18 @@ import express from "express";
 import path from "path";
 import fs from "fs";
 import { get } from "http";
+import Student from "../model/studentSchema.mjs";
 
 
-const dirname = path.resolve();
-const dataPath = './data.json';
-const data = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
-const students = data.students;
+// const dirname = path.resolve();
+// const dataPath = './data.json';
+// const data = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
+// const students = data.students;
 
 
-let getStudents = (req, res) => {
+let getStudents = async (req, res) => {
   try {
+    const students = await Student.find();
     console.log('Students data:', students);
 
     res.status(200).json({
