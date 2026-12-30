@@ -3,7 +3,8 @@ import { Console } from 'console';
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
-import studentRouter from './routes/student.Routes.mjs';
+import studentRouter from './routes/studentRoutes.mjs';
+import productRouter from './routes/productRoutes.mjs';
 import mongoose from 'mongoose';
 
 
@@ -12,6 +13,11 @@ const app = express()
 const port = 3000
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+
+app.use('/api', studentRouter);
+app.use('/products', productRouter);
 
 main().catch(err => console.log(err));
 
@@ -27,7 +33,6 @@ async function main(){
 // const data = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
 // const students = data.students;
 
-app.use('/api', studentRouter);
 
 
 // //Fetch all students

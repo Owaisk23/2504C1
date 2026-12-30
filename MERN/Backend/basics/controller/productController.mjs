@@ -1,4 +1,6 @@
+import express from "express";
 import Product from "../model/productSchema.mjs";
+
 
 let create = async (req, res) => {
     try {
